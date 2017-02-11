@@ -1,0 +1,2 @@
+Talisker makes extensive use of *bundles*—filesystem directories which are intended to be treated as a self-contained unit. Talisker bundles are equivalent to (and aim to be interoperable with) bundles on macOS, iOS, GNUstep, OPENSTEP, and so on.
+ 
