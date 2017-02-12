@@ -14,7 +14,7 @@ $ autoreconf -i
 
 In future, `autoreconf` will handle this by default on a Talisker system, but for now these additional steps are necessary. You should keep these files in your source tree so that other developers don't need to run them just to get a working `configure` script.
 
-## Update local copies of macros from versions in /Developer/Library/M4
+### Update local copies of macros from versions in /Developer/Library/M4
 
 ```
 $ make m4-update
