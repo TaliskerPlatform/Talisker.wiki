@@ -1,4 +1,4 @@
-## Using build support files from /Developer/Library
+## Using build support files from `/Developer/Library`
 
 ### Add copies of macros and auxiliary files to the local source tree
 
@@ -24,7 +24,7 @@ The Talisker M4 macros define a Makefile fragment which helps to keep your local
 
 (You can safely add this fragment to other `Makefile.am` files as well)
 
-### Update local copies of macros from versions in /Developer/Library/M4
+### Update local copies of files from versions in `/Developer/Library`
 
 ```
 $ make m4-update
