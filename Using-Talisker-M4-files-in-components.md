@@ -1,6 +1,6 @@
-### Using macros from /Developer/Library/M4
+## Using macros from /Developer/Library/M4
 
-## Add copies of macros and auxiliary files to the local source tree
+### Add copies of macros and auxiliary files to the local source tree
 
 Once the macros have been used in `configure.ac`, you can add them to your source tree with the following (this assumes you keep your in-tree macros in an `M4` directory and your auxiliary files in `BuildScripts`):
 
@@ -14,7 +14,7 @@ $ autoreconf -i
 
 In future, `autoreconf` will handle this by default on a Talisker system, but for now these additional steps are necessary. You should keep these files in your source tree so that other developers don't need to run them just to get a working `configure` script.
 
-### Update local copies of macros from versions in /Developer/Library/M4
+## Update local copies of macros from versions in /Developer/Library/M4
 
 ```
 $ make m4-update
