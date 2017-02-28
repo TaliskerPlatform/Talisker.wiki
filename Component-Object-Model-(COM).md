@@ -1,0 +1,1 @@
+The *Component Object Model*, usually known by its acronym COM, is an *binary interface* standard (ABI) originally developed in 1993 by Microsoft as part of Windows. It has since been implemented on many platforms by both Microsoft and third parties (including Mozilla and Apple, as part of their own products).
