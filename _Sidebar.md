@@ -3,3 +3,7 @@
     * Concepts
         * [Bundles](Bundles)
 * [Technical Reference](Technical Reference)
+    * [Component Object Model (COM)](Component-Object-Model-(COM))
+    * Bundles
+    * Frameworks
+    * Personalities
