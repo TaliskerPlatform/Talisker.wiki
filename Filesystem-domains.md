@@ -20,19 +20,19 @@ Each filesystem domain consists of the same basic filesystem layout, although ty
   * `Desktop` <sub>[1](#note1)</sub>
   * `Downloads` <sub>[1](#note1)</sub>
   * `Documentation`
-    * `ManualPages`
+    * `Manual Pages`
   * `Library`
-    * `Color schemes`
-    * `Color palettes`
-    * `Desktop pictures`
+    * `Color Schemes`
+    * `Color Palettes`
+    * [`Desktop Pictures`](https://github.com/TaliskerPlatform/DesktopPictures)
     * `Extensions`
     * `Frameworks`
     * [`Fonts`](https://github.com/TaliskerPlatform/Fonts)
     * `Preferences`
     * `Startup archives` <sub>[2](#note2)</sub>
-    * `Stationery`
-  * `Media`
-  * `Public`
+    * [`Stationery`](https://github.com/TaliskerPlatform/Stationery)
+  * `Media` <sub>[1](#note1)</sub>
+  * `Public` <sub>[1](#note1)</sub>
     * `Drop box`
   * `Tools`
     * _`(target system)`_
