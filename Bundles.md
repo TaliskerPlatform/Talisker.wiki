@@ -23,3 +23,12 @@ Talisker makes extensive use of *bundles*—filesystem directories which are int
         * `manifest.xml`
     * `Thumbnails`
         * *`Thumbnail.png`*
+
+## Specific bundle structures
+
+* [`.app`](.app-Bundles)
+* [`.book`](.book-Bundles)
+* [`.framework`](.framework-Bundles)
+* [`.icon`](.icon-Bundles)
+* [`.kernel`](.kernel-Bundles)
+* [`.startuparchive`](.startuparchive-Bundles)
