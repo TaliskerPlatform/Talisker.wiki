@@ -26,14 +26,18 @@ Each filesystem domain consists of the same basic filesystem layout, although ty
     * `Color Palettes`
     * [`Desktop Pictures`](https://github.com/TaliskerPlatform/DesktopPictures)
     * `Extensions`
-    * `Frameworks`
+    * [`Frameworks`](https://github.com/TaliskerPlatform/Frameworks)
     * [`Fonts`](https://github.com/TaliskerPlatform/Fonts)
+    * `Kernels`
+      * `Linux.kernel`
+      * `NetBSD.kernel`
+      * `Odin.kernel`
     * `Preferences`
     * `Startup archives` <sub>[2](#note2)</sub>
-    * [`Stationery`](https://github.com/TaliskerPlatform/Stationery)
   * `Media` <sub>[1](#note1)</sub>
   * `Public` <sub>[1](#note1)</sub>
     * `Drop box`
+  * [`Stationery`](https://github.com/TaliskerPlatform/Stationery)
   * `Tools`
     * _`(target system)`_
 
