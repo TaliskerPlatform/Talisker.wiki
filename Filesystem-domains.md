@@ -38,7 +38,7 @@ The network domain provides resources which are shared over a local network. By 
 
 ### Developer domain
 
-The developer domain, `/Developer`, contains Talisker developer tools, applications, frameworks, documentation, and so on. As with the system domain, `/Developer` may be part of a read-only filesystem, and third-party components should not be installed there (use the user, local or network domains instead, as appropriate).
+The [developer domain](https://github.com/TaliskerPlatform/Developer), `/Developer`, contains Talisker developer tools, applications, frameworks, documentation, and so on. As with the system domain, `/Developer` may be part of a read-only filesystem, and third-party components should not be installed there (use the user, local or network domains instead, as appropriate).
 
 A `/Developer` link is *not* created automatically at boot by `Startup.app`. Instead, the Developer Toolkit personality creates it at pre-activation time (which, depending upon configuration, may be during system start-up, or later on-demand).
 
@@ -66,22 +66,34 @@ Each filesystem domain consists of the same basic filesystem layout, although ty
   * `Documentation`
     * `Manual Pages`
   * `Library`
-    * `BuildScripts`
+    * [`BuildScripts`](https://github.com/TaliskerPlatform/Developer/tree/develop/Library/BuildScripts)
     * `Color Schemes`
     * `Color Palettes`
+    * `Containers`
+    * `Displays`
+    * `Databases`
     * [`Desktop Pictures`](https://github.com/TaliskerPlatform/DesktopPictures)
     * `Extensions`
     * [`Frameworks`](https://github.com/TaliskerPlatform/Frameworks)
     * [`Fonts`](https://github.com/TaliskerPlatform/Fonts)
+    * [`Icons`](https://github.com/TaliskerPlatform/Icons)
+    * `Input Methods`
     * `Kernels`
       * `Linux.kernel`
       * `NetBSD.kernel`
       * `Odin.kernel`
-    * `M4`
+    * `Keyboard Layouts`
+    * `Keyrings`
+    * [`M4`](https://github.com/TaliskerPlatform/Developer/tree/develop/Library/M4)
+    * [`Personalities`](https://github.com/TaliskerPlatform/Personalities)
+    * `Printers`
     * `Preferences`
     * `Platforms`
-    * `Sound Effects`
+    * [`Sounds`](https://github.com/TaliskerPlatform/Sounds)
     * `Startup Archives` <sub>[2](#note2)</sub>
+    * `Toolchains`
+    * [`User Pictures`](https://github.com/TaliskerPlatform/UserPictures)
+    * `User Template`
   * `Media` <sub>[1](#note1)</sub>
   * `Public` <sub>[1](#note1)</sub>
     * `Drop box`
