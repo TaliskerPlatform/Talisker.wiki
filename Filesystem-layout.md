@@ -1,9 +1,16 @@
 * `/` (Root directory) <sub>[1](#note1)</sub>
+  * `Devices` <sub>[2](#note2)</sub>
+  * `Caches`
+  * `Developer`
+  * `Local`
+  * `Network`
+    * Applications
+    * Library
   * `Startup`: the [startup domain](Filesystem-domains) <sub>[1](#note1)</sub>
+  * `Talisker`: the [system domain](Filesystem-domains) <sub>[3](#note3)</sub>
   * `Volumes`: contains mount points for available volumes <sub>[2](#note2)</sub>
     * _`(start-up volume name)`_
-  * `Devices` <sub>[2](#note2)</sub>
-  * `Talisker`: the [system domain](Filesystem-domains) <sub>[3](#note3)</sub>
+  * `Users`
 
 Notes:
 
