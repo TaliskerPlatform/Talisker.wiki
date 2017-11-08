@@ -1,5 +1,17 @@
 A Talisker system consists of a number of distinct _filesystem domains_: each conforms to the same basic structure, but enforces a separation between resources from different origins.
 
+## Contents
+
+* [Available domains](#Available-domains)
+  * [System](#System-domain)
+  * [Local](#Local-domain)
+  * [User](#User-domains)
+  * [Network](#Network-domain)
+  * [Developer](#Developer-domain)
+  * [Startup](#Startup-domain)
+* [Domain structure](#Domain-structure)
+* [Non-domain locations](#Non-domain-locations)
+
 ## Available domains
 
 ### System domain
@@ -7,6 +19,36 @@ A Talisker system consists of a number of distinct _filesystem domains_: each co
 The system domain, `/Talisker`, contains resources which form part of the distributed Talisker system itself. This domain may be mounted from a read-only filesystem; other than package updates, no users or applications should ever write to the system domain.
 
 `Startup.app` ensures that `/Talisker` exists as a symbolic link to the corresponding directory on the mounted start-up volume.
+
+### Local domain
+
+The local domain, `/Local`, contains resources which are not provided as part of Talisker but should be available system-wide. This includes third-party applications, shared media, common desktop wallpaper, and so on. The local domain is also used to store system-wide settings and configuration information. Initially the local domain contains a number of placeholder directories which can be populated by an administrator.
+
+`Startup.app` ensures that `/Local` exists as a symbolic link to the corresponding directory on the local volume (which is typically, but may not be, the start-up volume).
+
+### User domains
+
+User domains, typically `/Users/_name_` for a local user, contain per-user configuration, applications, media, and other resources. The path of a user's domain is their home directory.
+
+### Network domain
+
+The network domain provides resources which are shared over a local network. By default only placeholders are provided which can be used as mount points for network shares.
+
+`Startup.app` ensures that `/Network`, as well as `/Network/Applications` and `/Network/Library`, exist as directories ready for use as mount-points.
+
+### Developer domain
+
+The developer domain, `/Developer`, contains Talisker developer tools, applications, frameworks, documentation, and so on. As with the system domain, `/Developer` may be part of a read-only filesystem, and third-party components should not be installed there (use the user, local or network domains instead, as appropriate).
+
+A `/Developer` link is *not* created automatically at boot by `Startup.app`. Instead, the Developer Toolkit personality creates it at pre-activation time (which, depending upon configuration, may be during system start-up, or later on-demand).
+
+### Startup domain
+
+The startup domain, `/Startup`, contains any applications (specifically, `Startup.app`), kernel extensions, and failsafe tools which are required to mount the start-up volume and launch the Talisker userland.
+
+The contents of the startup domain are part of the startup archive (RAM disk image) used to boot the system.
+
+As the startup domain is part of the root RAM disk, modifications to it will not persist beyond reboots. Instead, a new startup archive must be created and the system booted with that instead.
 
 ## Domain structure
 
@@ -17,11 +59,14 @@ Each filesystem domain consists of the same basic filesystem layout, although ty
     * `Demos`
     * `Games`
     * `Utilities`
+  * `Cloud` <sub>[3](#note3)</sub>
   * `Desktop` <sub>[1](#note1)</sub>
   * `Downloads` <sub>[1](#note1)</sub>
+  * `Documents` <sub>[1](#note1)</sub>
   * `Documentation`
     * `Manual Pages`
   * `Library`
+    * `BuildScripts`
     * `Color Schemes`
     * `Color Palettes`
     * [`Desktop Pictures`](https://github.com/TaliskerPlatform/DesktopPictures)
@@ -32,8 +77,11 @@ Each filesystem domain consists of the same basic filesystem layout, although ty
       * `Linux.kernel`
       * `NetBSD.kernel`
       * `Odin.kernel`
+    * `M4`
     * `Preferences`
-    * `Startup archives` <sub>[2](#note2)</sub>
+    * `Platforms`
+    * `Sound Effects`
+    * `Startup Archives` <sub>[2](#note2)</sub>
   * `Media` <sub>[1](#note1)</sub>
   * `Public` <sub>[1](#note1)</sub>
     * `Drop box`
@@ -44,4 +92,16 @@ Each filesystem domain consists of the same basic filesystem layout, although ty
 Notes:
 
 1. <a id="note1"></a>Only generally applicable to the user or local domains.
-2. <a id="note2"></a>Not applicable to the user domain.
+2. <a id="note2"></a>_Not_ applicable to the user domain.
+3. <a id="note3"></a>Only applicable to the user domain.
+
+## Non-domain locations
+
+Some directories exist separately from the filesystem domains described above:
+
+* `/Devices`: contains device nodes
+* `/Volumes`: contains mount points
+* `/Caches`: contains transient and persistent caches
+* `/Users`: contains home directories (which are themselves [user domains](#User-domains))
+
+Personalities may create their own directories and symbolic links as part of their activation processes.
