@@ -4,7 +4,7 @@
         * [Bundles](Bundles)
         * [Filesystem layout](Filesystem-layout)
         * [Filesystem domains](Filesystem-domains)
-* [Technical Reference](Technical Reference)
+* [Technical Reference](Technical-Reference)
     * [Component Object Model (COM)](Component-Object-Model-(COM))
     * Bundles
     * Frameworks
