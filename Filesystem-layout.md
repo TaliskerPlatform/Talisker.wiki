@@ -6,10 +6,10 @@
   * `Network`
     * `Applications`
     * `Library`
-  * `Startup`: the [startup domain](Filesystem-domains) <sub>[1](#note1)</sub>
-  * `Talisker`: the [system domain](Filesystem-domains) <sub>[3](#note3)</sub>
+  * `Start-up`: the [Start-up domain](Filesystem-domains#start-up-domain) <sub>[1](#note1)</sub>
+  * `Talisker`: the [System domain](Filesystem-domains#system-domain) <sub>[3](#note3)</sub>
   * `Volumes`: contains mount points for available volumes <sub>[2](#note2)</sub>
-    * _`(start-up volume name)`_
+    * _`(system volume name)`_
   * `Users`
 
 Notes:
