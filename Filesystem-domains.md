@@ -2,15 +2,15 @@ A Talisker system consists of a number of distinct _filesystem domains_: each co
 
 ## Contents
 
-* [Available domains](#Available-domains)
-  * [`/Talisker`](#System-domain)
-  * [`/Local`](#Local-domain)
-  * [User domains](#User-domains)
-  * [`/Network`](#Network-domain)
-  * [`/Developer`](#Developer-domain)
-  * [`/Start-up`](#Start-up-domain)
-* [Domain structure](#Domain-structure)
-* [Non-domain locations](#Non-domain-locations)
+* [Available domains](#available-domains)
+  * [`/Talisker`](#system-domain)
+  * [`/Local`](#local-domain)
+  * [User domains](#user-domains)
+  * [`/Network`](#network-domain)
+  * [`/Developer`](#developer-domain)
+  * [`/Start-up`](#start-up-domain)
+* [Domain structure](#domain-structure)
+* [Non-domain locations](#non-domain-locations)
 
 ## Available domains
 
