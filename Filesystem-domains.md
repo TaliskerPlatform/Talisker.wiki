@@ -3,12 +3,12 @@ A Talisker system consists of a number of distinct _filesystem domains_: each co
 ## Contents
 
 * [Available domains](#Available-domains)
-  * [System](#System-domain)
-  * [Local](#Local-domain)
-  * [User](#User-domains)
-  * [Network](#Network-domain)
-  * [Developer](#Developer-domain)
-  * [Startup](#Startup-domain)
+  * [`/Talisker`](#System-domain)
+  * [`/Local`](#Local-domain)
+  * [User domains](#User-domains)
+  * [`/Network`](#Network-domain)
+  * [`/Developer`](#Developer-domain)
+  * [`/Start-up`](#Start-up-domain)
 * [Domain structure](#Domain-structure)
 * [Non-domain locations](#Non-domain-locations)
 
@@ -18,13 +18,13 @@ A Talisker system consists of a number of distinct _filesystem domains_: each co
 
 The system domain, `/Talisker`, contains resources which form part of the distributed Talisker system itself. This domain may be mounted from a read-only filesystem; other than package updates, no users or applications should ever write to the system domain.
 
-`Startup.app` ensures that `/Talisker` exists as a symbolic link to the corresponding directory on the mounted start-up volume.
+`Start-up.app` ensures that `/Talisker` exists as a symbolic link to the corresponding directory on the mounted start-up volume.
 
 ### Local domain
 
 The local domain, `/Local`, contains resources which are not provided as part of Talisker but should be available system-wide. This includes third-party applications, shared media, common desktop wallpaper, and so on. The local domain is also used to store system-wide settings and configuration information. Initially the local domain contains a number of placeholder directories which can be populated by an administrator.
 
-`Startup.app` ensures that `/Local` exists as a symbolic link to the corresponding directory on the local volume (which is typically, but may not be, the start-up volume).
+`Start-up.app` ensures that `/Local` exists as a symbolic link to the corresponding directory on the local volume (which is typically, but may not be, the start-up volume).
 
 ### User domains
 
@@ -34,7 +34,7 @@ User domains, typically `/Users/_name_` for a local user, contain per-user confi
 
 The network domain provides resources which are shared over a local network. By default only placeholders are provided which can be used as mount points for network shares.
 
-`Startup.app` ensures that `/Network`, as well as `/Network/Applications` and `/Network/Library`, exist as directories ready for use as mount-points.
+`Start-up.app` ensures that `/Network`, as well as `/Network/Applications` and `/Network/Library`, exist as directories ready for use as mount-points.
 
 ### Developer domain
 
@@ -42,13 +42,13 @@ The [developer domain](https://github.com/TaliskerPlatform/Developer), `/Develop
 
 A `/Developer` link is *not* created automatically at boot by `Startup.app`. Instead, the Developer Toolkit personality creates it at pre-activation time (which, depending upon configuration, may be during system start-up, or later on-demand).
 
-### Startup domain
+### Start-up domain
 
-The startup domain, `/Startup`, contains any applications (specifically, `Startup.app`), kernel extensions, and failsafe tools which are required to mount the start-up volume and launch the Talisker userland.
+The start-up domain, `/Start-up`, contains any applications (specifically, `Start-up.app`), kernel extensions, and failsafe tools which are required to mount the start-up volume and launch the Talisker userland.
 
-The contents of the startup domain are part of the startup archive (RAM disk image) used to boot the system.
+The contents of the start-up domain are included in the start-up archive, a RAM disk image containing a bootable root filesystem.
 
-As the startup domain is part of the root RAM disk, modifications to it will not persist beyond reboots. Instead, a new startup archive must be created and the system booted with that instead.
+As the start-up domain is part of the root RAM disk, modifications to `/Start-up` will not persist beyond reboots. Instead, a new start-up archive must be created and the system booted with that instead.
 
 ## Domain structure
 
